@@ -171,7 +171,7 @@
         "Five ranking bugs found through benchmark misses (issues) took recall@5 from 88.4% to 98.7% and MRR from 0.866 to 0.946"
       ],
       "keywords": [
-        "FDE_AI"
+        "AI/ML"
       ]
     },
     {
@@ -183,7 +183,7 @@
         "Found that retries were writing audit notes twice (46 to 0), made the fault benchmark reproducible, and calibrated classifier confidence so correct tickets stop bouncing to humans (21.1% to 15.3%), with confident-but-wrong held at 0"
       ],
       "keywords": [
-        "FDE_AI"
+        "AI/ML"
       ]
     },
     {
@@ -195,7 +195,7 @@
         "Found that better guardrails were hiding the broken prompt from the gate (guarded output scored identically to production), and fixed it by gating on how often the guardrails fire"
       ],
       "keywords": [
-        "FDE_AI"
+        "AI/ML"
       ]
     },
     {
@@ -207,7 +207,7 @@
         "77.2% less code per source than equivalent hand-written pipelines (proven identical by tests); fixed a stale-write bug that left 334 of 1,447 streamed orders in an older state"
       ],
       "keywords": [
-        "FDE_Data"
+        "Data Engineering"
       ]
     },
     {
@@ -220,7 +220,7 @@
         "Found that nearest-in-time pairing was hiding real unsettled sales at volume, and fixed it by pairing only unique matches (hidden breaks 3 to 0, false missing-settlement breaks 37 to 0)"
       ],
       "keywords": [
-        "FDE_Data"
+        "Data Engineering"
       ]
     },
     {
@@ -231,7 +231,7 @@
         "Best agent averaged a 0.186 simulated click-through rate, versus 0.162 for a popularity baseline"
       ],
       "keywords": [
-        "FDE_Data"
+        "Data Engineering"
       ]
     },
     {
@@ -242,7 +242,7 @@
         "88% accuracy without training on a single black cat image"
       ],
       "keywords": [
-        "FDE_AI"
+        "AI/ML"
       ]
     },
     {
@@ -250,7 +250,7 @@
       "description": "Custom SQLite extension in C that brings Uber's H3 hexagonal index into SQL queries, with a Streamlit map to explore the results.",
       "url": "https://github.com/Jain-Karan/spatialhashing",
       "keywords": [
-        "FDE_Data"
+        "Data Engineering"
       ]
     }
   ]
