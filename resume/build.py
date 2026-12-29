@@ -117,8 +117,8 @@ content{... on Issue{repository{name}} ... on PullRequest{repository{name}}}
 fieldValues(first:30){nodes{... on ProjectV2ItemFieldSingleSelectValue{name}}}}}}}}"""
 
 
-def board_tags(board, tags, token):
-    """{repo: tag}, using the tag most of the repo's cards carry."""
+def board_tags(board, columns, token):
+    """{repo: tag}, using the tag most of the repo's cards carry. columns: {column name: tag}"""
     votes, after = {}, None
     while True:
         payload = {"query": QUERY, "variables": {**board, "after": after}}
@@ -132,8 +132,8 @@ def board_tags(board, tags, token):
         for item in project["items"]["nodes"]:
             repo = ((item.get("content") or {}).get("repository") or {}).get("name")
             for value in item["fieldValues"]["nodes"]:
-                if repo and value.get("name") in tags:
-                    votes.setdefault(repo.lower(), Counter())[value["name"]] += 1
+                if repo and value.get("name") in columns:
+                    votes.setdefault(repo.lower(), Counter())[columns[value["name"]]] += 1
         page = project["items"]["pageInfo"]
         if not page["hasNextPage"]:
             return {repo: count.most_common(1)[0][0] for repo, count in votes.items()}
@@ -147,7 +147,8 @@ def repo_tags(config):
         print("::warning::RESUME_TOKEN is not set; using repo_tags from resume/flavors.yaml, not the live board")
         return tags
     try:
-        live = board_tags(config["project_board"], {f["tag"] for f in config["flavors"]}, token)
+        columns = {name: f["tag"] for f in config["flavors"] for name in [f["tag"], *f.get("also", [])]}
+        live = board_tags(config["project_board"], columns, token)
     except Exception as error:                      # the resumes should still build without the board
         print(f"::warning::Couldn't read the project board ({error}); using repo_tags from resume/flavors.yaml")
         return tags
@@ -185,9 +186,15 @@ def json_resume(data, cv, tags):
     }
 
 
-def pick(projects, tags, tag, limit):
-    """Projects with this tag first, then the rest in README order."""
-    return sorted(projects, key=lambda p: tag not in tags.get(p["repo"], []))[:limit]
+def pick(projects, tags, flavor, limit):
+    """Projects with this tag first, then the flavor's `then` list, then the rest in README order."""
+    then = flavor.get("then", [])
+
+    def rank(p):
+        if flavor["tag"] in tags.get(p["repo"], []):
+            return -1
+        return then.index(p["repo"]) if p["repo"] in then else len(then)
+    return sorted(projects, key=rank)[:limit]
 
 
 def cv_yaml(data, base, flavor, projects, skip):
@@ -215,7 +222,7 @@ def build_pdfs(data, base, config, tags):
     for flavor in config["flavors"]:
         source, pdf = dist / f"{flavor['file']}.yaml", dist / f"{flavor['file']}.pdf"
         for limit in range(config["max_projects"], 0, -1):
-            chosen = pick(data["projects"], tags, flavor["tag"], limit)
+            chosen = pick(data["projects"], tags, flavor, limit)
             source.write_text(yaml.safe_dump(cv_yaml(data, base, flavor, chosen, config["leave_out_of_pdf"]),
                                              sort_keys=False, allow_unicode=True), encoding="utf-8")
             subprocess.run(["rendercv", "render", source.name, "--pdf-path", pdf.name,

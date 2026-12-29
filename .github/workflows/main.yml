@@ -65,6 +65,10 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 ||
             gh release create "$TAG" --title "Resume ($TAG)" --notes "Built from README.md."
           gh release upload "$TAG" dist/*.pdf resume.json --clobber
+          # drop files from flavors that have been renamed or removed
+          gh release view "$TAG" --json assets --jq '.assets[].name' | while read -r name; do
+            [ "$name" = resume.json ] || [ -e "dist/$name" ] || gh release delete-asset "$TAG" "$name" --yes
+          done
           gh release edit "$TAG" --latest
 
       - name: Update JSON Resume

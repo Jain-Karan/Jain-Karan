@@ -1,40 +1,46 @@
-# One resume per tag. `tag` must match a column name on the project board exactly.
+# One resume per flavor. The tag is the column name on the project board; `also` lists older
+# column names that mean the same thing, so renaming a column never breaks the build.
 project_board: {owner: Jain-Karan, number: 5}
 max_projects: 4                      # lowered automatically until the resume fits one page
 leave_out_of_pdf: [Climbing Wall]    # experience entries kept in the README and JSON only
-default: AI / ML                     # this flavor is also published as resume.pdf
+default: FDE_AI                      # this flavor is also published as resume.pdf
 
 flavors:
-  - tag: AI / ML
-    file: Karan_Jain_AI_ML
+  - tag: FDE_AI
+    also: [AI / ML]
+    file: Karan_Jain_FDE_AI
     skills: [AI Engineering, Machine Learning, Data Engineering, Backend & Automation, DevOps & Cloud]
     summary: >-
       AI engineer with 6 years embedded with enterprise clients in finance, insurance and telecom, now building
       RAG, agent and evaluation systems with LangGraph, MCP and Claude. I like finding out why a model gives a
       wrong answer, then turning that into a test that blocks the next release.
-  - tag: Data Engineering
-    file: Karan_Jain_Data_Engineering
+  - tag: FDE_Data
+    also: [Data Engineering]
+    file: Karan_Jain_FDE_Data
     skills: [Data Engineering, Backend & Automation, DevOps & Cloud, Machine Learning, AI Engineering]
     summary: >-
       Data engineer with 6 years building Spark, Kafka and Airflow pipelines, embedded with enterprise clients in
       finance, insurance and telecom. I like the correctness side of the job: late events, duplicate keys and
       records that vanish quietly, and the contracts and tests that stop them.
-  - tag: Embedded / IOT
-    file: Karan_Jain_Embedded_IOT
-    skills: [Backend & Automation, DevOps & Cloud, Data Engineering, Machine Learning]
+  - tag: FDE_FullStack
+    also: [Full Stack, Full-Stack]
+    file: Karan_Jain_FDE_FullStack
+    skills: [Backend & Automation, Frontend, DevOps & Cloud, Data Engineering, AI Engineering]
+    # Shown after any tagged projects: the published work closest to integrations and backend.
+    then: [agentic-workflow-engine, unified-integration-layer, spatialhashing]
     summary: >-
-      Software engineer with 6 years shipping automation and data systems for enterprise clients, with hands-on
-      work in C and C++, including a native SQLite extension. I like working close to the
-      system, where memory layout, timing and fault handling decide whether something holds up.
+      Software engineer with 6 years shipping C#, .NET and Spark systems for enterprise clients in finance,
+      insurance and telecom, from automation to dashboards. I like the last stretch between a working prototype and
+      something a customer relies on: awkward third-party APIs, retries, approvals and rollbacks.
 
-# Tags for repos. The live board wins for any repo it has cards for; this list covers repos
+# Flavors for repos. The live board wins for any repo it has cards for; this list covers repos
 # without cards, and is the fallback when the board can't be read.
 repo_tags:
-  enterprise-rag-platform: [AI / ML]
-  agentic-workflow-engine: [AI / ML]
-  llm-eval-harness: [AI / ML]
-  unified-integration-layer: [Data Engineering]
-  reconciliation-engine: [Data Engineering]
-  mlusingml: [AI / ML]
-  recsysrl: [Data Engineering, AI / ML]
-  spatialhashing: [Embedded / IOT, Data Engineering]
+  enterprise-rag-platform: [FDE_AI]
+  agentic-workflow-engine: [FDE_AI]
+  llm-eval-harness: [FDE_AI]
+  unified-integration-layer: [FDE_Data]
+  reconciliation-engine: [FDE_Data]
+  mlusingml: [FDE_AI]
+  recsysrl: [FDE_Data]
+  spatialhashing: [FDE_Data]
