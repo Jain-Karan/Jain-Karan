@@ -168,7 +168,7 @@
       "url": "https://github.com/Jain-Karan/enterprise-rag-platform",
       "highlights": [
         "Layout-aware chunks kept the document's identity with 98.7% of retrieved answers, versus 49.4% for fixed windows, on a synthetic insurance corpus",
-        "Five ranking bugs found through benchmark misses (issues) took recall@5 from 88.4% to 98.7% and MRR from 0.866 to 0.946"
+        "Five ranking bugs found through benchmark misses took recall@5 from 88.4% to 98.7% and MRR from 0.866 to 0.946"
       ],
       "keywords": [
         "AI/ML"
