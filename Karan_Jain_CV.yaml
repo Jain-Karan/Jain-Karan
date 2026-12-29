@@ -1,6 +1,8 @@
+# Contact details, education extras and page design shared by every resume flavor.
+# Experience, skills and projects come from README.md (see resume/build.py), so edit those there.
 cv:
   name: Karan Jain
-  location: Sunnyvale, CA
+  location: San Jose, CA
   email: karan.jain@sjsu.edu
   phone: tel:+16696498264
   social_networks:
@@ -8,80 +10,20 @@ cv:
       username: ja1nkaran
     - network: GitHub
       username: Jain-Karan
-  sections:
-    skills:
-      - label: Data Engineering
-        details: Hadoop, Spark, Kafka, ScyllaDB
-      - label: Machine Learning
-        details: JAX, ONNX, PyTorch, sklearn, MLflow, Fine-tuning, Reinforcement Learning
-      - label: Backend
-        details: C++, .NET, C#, Python, postgres, redis, rust, VBA, node.js
-      - label: Frontend
-        details: React, Svelte, Razor, HTML, CSS, JavaScript, TypeScript, jQuery
-      - label : DevOps
-        details: Azure, AWS, Kubernetes, Docker, Airflow, Prometheus
-    experience:
-      - company: Ernst & Young LLP
-        position: Senior Technology Consultant
-        location: Hyderabad, India
-        start_date: 2018-07
-        end_date: 2024-07
-        highlights:
-          - Developed scalable ETL pipelines with **Airflow**, **Spark**, and **Kafka**, reducing manual data processing by **80%**.
-          - Automated data quality checks and monitoring using **Airflow**, **Prometheus** and **Kibana**, reducing discrepancies by **35%**.    
-          - Streamlined big data workflows using **Hadoop** and **Spark**, improving query performance by **40%**, ensured **99.9% accuracy**, and reduced infrastructure costs by **20%**.  
-          - Transformed raw data into clean, structured datasets for machine learning with **Spark** and **MLflow** accelerating model training by **50%** and boosting predictive accuracy by **15%**, and reduced time-to-insight for data science teams.  
-          - Automated processes in *Finance, Insurance, Oil & Gas, Telecommunications, Real Estate* using **C#**, **UiPath**, **.NET** and **Azure DevOps**, saving over **100 FTE or 4000 man-hours** weekly.
-          - Built realtime analytics dashboards with **Power BI**, improving decision-making speed by **40%** across teams.
-      - company: San Jose State University
-        position: Instructional Student Assistant
-        location: San Jose, CA
-        start_date: 2025-02
-        highlights:
-          - 'Assisted Prof. Mark Stamp in teaching Information Security'
-    projects:
-      - name: Optimizing Recommender Systems with Reinforcement Learning
-        date: '[repo](https://github.com/Jain-Karan/recsysrl)'
-        highlights:
-          - 'Optimized a recommender systems using reinforcement learning , deployed over a real-time data pipeline, improving by **30% clickthrough rate**'
-          - 'Tools Used: Python: recogym, spacy, keras, tensorflow; Airflow; Kafka; Cassandra, redis, postgres'
-      - name: Generating Machine Learning Models Using Machine Learning Models
-        date: '[repo](https://github.com/Jain-Karan/mlusingml)'
-        highlights:
-          - 'Proposed a pipeline to generate a classification model that can classify samples without any training data. The approach uses generative models to create weights for new models. New models can classify images with **88% accuracy** without any prior training.'
-          - 'Tools Used: Python: PyTorch, numpy, matplotlib'
-      - name: Spatial Hashing Index using SQLite & H3
-        date: '[repo](https://github.com/Jain-Karan/spatialhashing)'
-        highlights:
-          - 'Efficient spatial indexing with SQLite and H3 (hexagonal geospatial indexing) — enabling performant spatial queries directly within SQLite using a custom extension and an interactive Streamlit app for visualization.'
-          - 'Tools Used:  C : H3-based spatial hashing , python: Streamlit, SQLite'
-      # - name: ALLManac
-      #   date: '[repo](https://github.com/Jain-Karan/allmanac)'
-      #   highlights: 
-      #     - 'ALLManac is a LLM assisted TUI based calmanac to manage their time, tasks, and goals. It uses a agent to generate personalized recommendations and insights based on user data and preferences.'
-      #     - 'Tools Used: charmbracelet, Go, Langchain, Pinecone, OpenAI API'
-    education:
-        - institution: San Jose State University
-          area: Computer Science
-          degree: Master of Science
-          start_date: 2024-08
-          end_date: 2026-05
-          highlights:
-            - 'GPA: 3.78/4.0'
-            - '**Coursework:** Quantum Computing, Quantum Information Science, Reinforcement Learning and Sequential Decision Making, Functional Meta Programming, Parallel Processing, Machine Learning with Applications in Information Security, Big Data Mining and Warehousing, Distributed Databases and Transaction Processing'
-        - institution: Vellore Institute of Technology
-          area: Computer Science & Engineering
-          degree: Bachelor of Technology
-          start_date: 2014-06
-          end_date: 2018-06
-    
 design:
   theme: engineeringresumes
   page:
-    size: us-letter 
+    size: us-letter
     top_margin: 0.3in
     bottom_margin: 0.3in
     left_margin: 0.4in
     right_margin: 0.4in
-
-  
+    show_top_note: false
+  typography:
+    line_spacing: 0.5em
+    font_size: {body: 10pt, name: 20pt}
+  header: {space_below_name: 0.3cm, space_below_connections: 0.3cm}
+  section_titles: {space_above: 0.34cm, space_below: 0.16cm}
+  sections: {space_between_regular_entries: 0.22cm, space_between_text_based_entries: 0.09cm}
+  entries:
+    highlights: {space_above: 0.07cm, space_between_items: 0.06cm}

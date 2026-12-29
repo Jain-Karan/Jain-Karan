@@ -1,0 +1,259 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Karan Jain",
+    "label": "AI and Data Engineer",
+    "email": "karan.jain@sjsu.edu",
+    "url": "https://github.com/Jain-Karan",
+    "summary": "I’m an AI and data engineer with six years at Ernst & Young LLP, embedded with enterprise clients in finance, insurance, telecom, oil & gas and real estate: building large-scale data systems, automating workflows, and helping teams make better decisions with real-time analytics. I came to San José State University for an MS in Computer Science, and I now build RAG, agent, evaluation and data-platform projects in the open.",
+    "location": {
+      "city": "San Jose",
+      "region": "CA",
+      "countryCode": "US"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "ja1nkaran",
+        "url": "https://www.linkedin.com/in/ja1nkaran"
+      },
+      {
+        "network": "GitHub",
+        "username": "Jain-Karan",
+        "url": "https://github.com/Jain-Karan"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Ernst & Young LLP",
+      "position": "Senior Technology Consultant",
+      "location": "Hyderabad, India",
+      "startDate": "2018-07",
+      "endDate": "2024-07",
+      "highlights": [
+        "Developed scalable ETL pipelines with Airflow, Spark and Kafka; cut manual data processing by 80%",
+        "Automated data quality checks and monitoring with Airflow, Prometheus and Kibana; reduced discrepancies by 35%",
+        "Streamlined big-data workflows on Hadoop and Spark; 40% faster queries, 20% lower infra cost, 99.9% accuracy",
+        "Turned raw data into clean, ML-ready datasets with Spark and MLflow; 50% faster model training, 15% better predictive accuracy",
+        "Automated processes across finance, insurance, oil & gas, telecom and real estate with C#, .NET, UiPath, ABBYY OCR and Azure DevOps; saved 4,000 hours a week (100+ FTE)",
+        "Built real-time Power BI dashboards; improved decision-making speed by 40% across teams"
+      ]
+    },
+    {
+      "name": "San José State University",
+      "position": "Instructional Student Assistant",
+      "location": "San Jose, CA",
+      "startDate": "2025-02",
+      "highlights": [
+        "Support an information security course of 130+ students: teaching help, grading and scheduling"
+      ]
+    },
+    {
+      "name": "Spartan Summit, SJSU",
+      "position": "Climbing Wall Assistant",
+      "location": "San Jose, CA",
+      "startDate": "2025-10",
+      "highlights": [
+        "Route-setting, belaying and daily operations for the climbing wall and bouldering area"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "San José State University",
+      "area": "Computer Science",
+      "studyType": "MS",
+      "startDate": "2024-08",
+      "endDate": "2026-12"
+    },
+    {
+      "institution": "Vellore Institute of Technology",
+      "area": "Computer Science & Engineering",
+      "studyType": "B.Tech",
+      "startDate": "2014-06",
+      "endDate": "2018-06"
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI Engineering",
+      "keywords": [
+        "RAG",
+        "LangGraph",
+        "LangChain",
+        "MCP",
+        "Claude API",
+        "Azure AI Foundry",
+        "Langfuse",
+        "LLM evals & guardrails"
+      ]
+    },
+    {
+      "name": "Data Engineering",
+      "keywords": [
+        "Spark",
+        "Kafka",
+        "Airflow",
+        "Apache Iceberg",
+        "DuckDB",
+        "Hadoop",
+        "Hive",
+        "HBase",
+        "Cassandra",
+        "ScyllaDB",
+        "MongoDB",
+        "Power BI"
+      ]
+    },
+    {
+      "name": "Machine Learning",
+      "keywords": [
+        "PyTorch",
+        "TensorFlow",
+        "sklearn",
+        "MLflow",
+        "RL",
+        "RecSys",
+        "Fine-tuning",
+        "LoRA-PEFT"
+      ]
+    },
+    {
+      "name": "Backend & Automation",
+      "keywords": [
+        "Python",
+        "C#",
+        ".NET",
+        "Go",
+        "Rust",
+        "C++",
+        "Node.js",
+        "Postgres",
+        "Redis",
+        "VB/VBA",
+        "UiPath",
+        "ABBYY"
+      ]
+    },
+    {
+      "name": "Frontend",
+      "keywords": [
+        "React",
+        "Svelte",
+        "Razor",
+        "HTML/CSS",
+        "JavaScript",
+        "TypeScript",
+        "jQuery"
+      ]
+    },
+    {
+      "name": "DevOps & Cloud",
+      "keywords": [
+        "Azure",
+        "AWS",
+        "Kubernetes",
+        "Docker",
+        "GitHub Actions",
+        "Azure DevOps",
+        "Prometheus"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "EnterpriseRAGPlatform",
+      "description": "RAG service over SharePoint, Confluence and S3, with layout-aware chunking, hybrid BM25 + vector retrieval, reranking, per-tenant isolation, and generation through LangChain (Claude, Azure AI Foundry). Adding a source to a tenant is a YAML change, and ragp onboard benchmarks the tenant on day one.",
+      "url": "https://github.com/Jain-Karan/enterprise-rag-platform",
+      "highlights": [
+        "Layout-aware chunks kept the document's identity with 98.7% of retrieved answers, versus 49.4% for fixed windows, on a synthetic insurance corpus",
+        "Five ranking bugs found through benchmark misses (issues) took recall@5 from 88.4% to 98.7% and MRR from 0.866 to 0.946"
+      ],
+      "keywords": [
+        "AI / ML"
+      ]
+    },
+    {
+      "name": "AgenticWorkflowEngine",
+      "description": "LangGraph agent that classifies, enriches and routes insurance claims through MCP tool servers for ERP and ticketing systems. It uses backoff, idempotency keys on every write, and an interrupt() approval gate on payouts over $1,000.",
+      "url": "https://github.com/Jain-Karan/agentic-workflow-engine",
+      "highlights": [
+        "2,000-ticket synthetic backlog under injected API faults (429s, 503s, timeouts after commit): 0 duplicate payments, 0 failed tickets, 76.9% handled with no human touch",
+        "Found that retries were writing audit notes twice (46 to 0), made the fault benchmark reproducible, and calibrated classifier confidence so correct tickets stop bouncing to humans (21.1% to 15.3%), with confident-but-wrong held at 0"
+      ],
+      "keywords": [
+        "AI / ML"
+      ]
+    },
+    {
+      "name": "LLMEvalHarness",
+      "description": "Per-tenant evaluation harness scoring faithfulness, retrieval recall, correctness, abstention, PII leaks and cost per query, with LLM-as-judge, response-boundary guardrails, Langfuse tracing, and a CI gate that blocks a release worse than production, overall or for any single tenant.",
+      "url": "https://github.com/Jain-Karan/llm-eval-harness",
+      "highlights": [
+        "Blocked an injected prompt regression affecting 21 of 117 answers (17.9%) on synthetic finance data, with or without guardrails; a cost-optimized prompt passed at -42.1% cost per query with no metric moved",
+        "Found that better guardrails were hiding the broken prompt from the gate (guarded output scored identically to production), and fixed it by gating on how often the guardrails fire"
+      ],
+      "keywords": [
+        "AI / ML"
+      ]
+    },
+    {
+      "name": "UnifiedIntegrationLayer",
+      "description": "Declarative integration layer: each source is a YAML mapping onto one canonical customer/order model in Apache Iceberg (PyIceberg, DuckDB), with source, canonical and sink contract tests and a quarantine table for every rejected record.",
+      "url": "https://github.com/Jain-Karan/unified-integration-layer",
+      "highlights": [
+        "On synthetic data, 158 of 158 injected defects quarantined with zero false rejects; 4,070 / 4,070 orders in the correct final state across late and redelivered Kafka events",
+        "77.2% less code per source than equivalent hand-written pipelines (proven identical by tests); fixed a stale-write bug that left 334 of 1,447 streamed orders in an older state"
+      ],
+      "keywords": [
+        "Data Engineering"
+      ]
+    },
+    {
+      "name": "ReconciliationEngine",
+      "description": "Three-way reconciliation in PySpark across a general ledger, a payment processor and a warehouse, with a daily Structured Streaming mode. Every item that doesn't tie out gets a root cause, the evidence behind it and the action that clears it.",
+      "url": "https://github.com/Jain-Karan/reconciliation-engine",
+      "highlights": [
+        "On 5M synthetic ledger records, detected 37,812 of 37,813 injected breaks with 99.98% root-cause accuracy, in under a minute on 2 vCPUs",
+        "In a 100,000-sale replay, the daily mode surfaced breaks 15.5 days before month-end close on average",
+        "Found that nearest-in-time pairing was hiding real unsettled sales at volume, and fixed it by pairing only unique matches (hidden breaks 3 to 0, false missing-settlement breaks 37 to 0)"
+      ],
+      "keywords": [
+        "Data Engineering"
+      ]
+    },
+    {
+      "name": "Optimizing Recommender Systems with Reinforcement Learning",
+      "description": "Recommender agents trained in RecoGym simulation and on Amazon Fashion reviews (TensorFlow/Keras), with agent and environment decoupled over a Kafka, Airflow and Cassandra pipeline.",
+      "url": "https://github.com/Jain-Karan/recsysrl",
+      "highlights": [
+        "Best agent averaged a 0.186 simulated click-through rate, versus 0.162 for a popularity baseline"
+      ],
+      "keywords": [
+        "Data Engineering",
+        "AI / ML"
+      ]
+    },
+    {
+      "name": "Generating ML Models Using ML Models",
+      "description": "CycleGANs trained on the convolution filters of two PyTorch CNNs, one for cats and one for the color black, generate the filters of a new CNN that recognizes black cats.",
+      "url": "https://github.com/Jain-Karan/mlusingml",
+      "highlights": [
+        "88% accuracy without training on a single black cat image"
+      ],
+      "keywords": [
+        "AI / ML"
+      ]
+    },
+    {
+      "name": "Spatial Hashing Index using SQLite & H3",
+      "description": "Custom SQLite extension in C that brings Uber's H3 hexagonal index into SQL queries, with a Streamlit map to explore the results.",
+      "url": "https://github.com/Jain-Karan/spatialhashing",
+      "keywords": [
+        "Embedded / IOT",
+        "Data Engineering"
+      ]
+    }
+  ]
+}
