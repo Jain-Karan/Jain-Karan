@@ -74,9 +74,7 @@ Azure · AWS · Kubernetes · Docker · GitHub Actions · Azure DevOps · Promet
 
 ##  Projects
 
-### Published
-
-Each repo in this section has a seeded benchmark you can rerun, CI that gates on it, and a "how it got
+Each of the first five repos has a seeded benchmark you can rerun, CI that gates on it, and a "how it got
 here" log: the problems the benchmark surfaced, each fixed in its own pull request with a
 regression test. The data is synthetic, and each README says what the numbers do and don't show.
 
